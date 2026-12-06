@@ -60,11 +60,26 @@ def load_rows(path: Path) -> list[dict]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--set", default=str(ROOT / "eval" / "eval_set.jsonl"))
-    parser.add_argument("--out", default=str(ROOT / "docs" / "eval-report"))
+    parser.add_argument("--out", default=None, help="report base path; defaults to docs/eval-report for the reference engine and docs/eval-report-model for a model run")
+    parser.add_argument(
+        "--adapter",
+        choices=["reference", "openai"],
+        default="reference",
+        help="reference: the offline deterministic engine (default); openai: an OpenAI-compatible model read from PREFILL_MODEL_* — that run quotes the model, not the reference",
+    )
     arguments = parser.parse_args(argv)
 
     taxonomy = load_taxonomy()
-    engine = DeterministicEngine(taxonomy)
+    engine: object
+    if arguments.adapter == "openai":
+        from app.adapters import OpenAICompatibleModel
+
+        engine = OpenAICompatibleModel.from_environment(taxonomy=taxonomy)
+        default_out = ROOT / "docs" / "eval-report-model"
+    else:
+        engine = DeterministicEngine(taxonomy)
+        default_out = ROOT / "docs" / "eval-report"
+    arguments.out = arguments.out or str(default_out)
     rows = load_rows(Path(arguments.set))
     validator = jsonschema.Draft202012Validator(build_schema(taxonomy))
 
@@ -206,6 +221,7 @@ def main(argv: list[str] | None = None) -> int:
             "amounts_preserved_verbatim": amounts_preserved == source_amount_rows,
         },
         "engine": engine.name,
+        "adapter": arguments.adapter,
         "prompt_version": PROMPT_VERSION,
     }
     summary["all_passed"] = all(summary["passed"].values())
@@ -224,7 +240,7 @@ def render_markdown(summary: dict, table: list[dict]) -> str:
     lines = [
         "# Prefill evaluation report",
         "",
-        f"- engine: `{summary['engine']}` (deterministic reference, no network)",
+        f"- engine: `{summary['engine']}` ({'deterministic reference, no network' if summary.get('adapter') != 'openai' else 'OpenAI-compatible model from PREFILL_MODEL_* — these numbers describe that model'})",
         f"- prompt version: `{summary['prompt_version']}`",
         f"- rows: {summary['rows']} ({summary['composition'].get('supply', 0)} supply, "
         f"{summary['composition'].get('demand', 0)} demand, {summary['composition'].get('invalid', 0)} invalid)",

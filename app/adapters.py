@@ -7,6 +7,9 @@ ship here:
   evaluation harness;
 * ``OpenAICompatibleModel`` — a thin HTTP client for an OpenAI-compatible chat endpoint, with
   the prompt from ``prompts/prefill.md`` and the dictionary from ``config/taxonomy.yaml``.
+  ``build_system_prompt`` renders the exact system message (prompt + dictionary + schema);
+  ``tests/test_model_path.py`` runs the whole pipeline through a local stub of that endpoint,
+  so the model path is exercised offline too.
 
 The HTTP adapter reads its base URL, key and model name **only** from the environment and
 refuses to run when any of them is missing (``PF_MODEL_NOT_CONFIGURED``). It never logs the
@@ -27,6 +30,26 @@ from .schema import build_schema
 from .taxonomy import Taxonomy, load_taxonomy
 
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "prompts" / "prefill.md"
+
+
+def build_system_prompt(prompt_text: str, taxonomy: Taxonomy) -> str:
+    """The exact system message a model receives: the prompt file, the dictionary, the schema.
+
+    Kept as a module function so the same string can be dumped (``scripts/prompt_contract.py
+    --dump``) and asserted against the schema without any credentials or network.
+    """
+
+    categories = "\n".join(
+        f"- {category.key}（{category.label}）：{'、'.join(category.keywords)}"
+        for category in taxonomy.categories
+    )
+    tag_list = "、".join(taxonomy.tags)
+    schema = json.dumps(build_schema(taxonomy), ensure_ascii=False, indent=2)
+    return (
+        f"{prompt_text}\n\n## 标签字典（industry_tags 只能取以下值）\n{tag_list}\n\n"
+        f"## 分类关键词\n{categories}\n\n"
+        f"## 输出 JSON Schema（回答必须通过此 Schema 校验；字段齐全、不得增删）\n```json\n{schema}\n```\n"
+    )
 
 
 @dataclass
@@ -73,6 +96,7 @@ class OpenAICompatibleModel:
         self.timeout = timeout
         self.prompt = prompt_path.read_text(encoding="utf-8")
         self._client = client
+        self.last_request: dict | None = None
 
     @classmethod
     def from_environment(cls, *, taxonomy: Taxonomy | None = None, client: httpx.Client | None = None) -> OpenAICompatibleModel:
@@ -82,7 +106,7 @@ class OpenAICompatibleModel:
         return cls(base_url=base_url, api_key=api_key, model=model, taxonomy=taxonomy, client=client)
 
     def generate(self, text: str, company_tags: list[str]) -> dict:
-        payload = {
+        self.last_request = payload = {
             "model": self.model,
             "temperature": 0,
             "response_format": {"type": "json_object"},
@@ -120,11 +144,4 @@ class OpenAICompatibleModel:
             raise PrefillError(ErrorCode.OUTPUT_INVALID, "the model answer is not JSON") from exc
 
     def _system_prompt(self) -> str:
-        categories = "\n".join(f"- {category.key}（{category.label}）：{'、'.join(category.keywords)}" for category in self.taxonomy.categories)
-        tag_list = "、".join(self.taxonomy.tags)
-        schema = json.dumps(build_schema(self.taxonomy), ensure_ascii=False, indent=2)
-        return (
-            f"{self.prompt}\n\n## 标签字典（industry_tags 只能取以下值）\n{tag_list}\n\n"
-            f"## 分类关键词\n{categories}\n\n"
-            f"## 输出 JSON Schema（回答必须通过此 Schema 校验；字段齐全、不得增删）\n```json\n{schema}\n```\n"
-        )
+        return build_system_prompt(self.prompt, self.taxonomy)

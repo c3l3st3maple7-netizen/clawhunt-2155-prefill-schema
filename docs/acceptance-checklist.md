@@ -79,19 +79,24 @@ title/description 长度、期望标签 → 实际标签与 confidence；机器�
 python3 -m pip install -r requirements-dev.txt
 bash scripts/check.sh
 # ruff: All checks passed
-# mypy: Success: no issues found in 9 source files
-# pytest: 120 passed
+# mypy: Success: no issues found in 24 source files
+# pytest: 125 passed
 # docs/schema.json matches the dictionary
+# prompt contract ok: 8 categories, 24 tags, 10 required fields
 # eval: all_passed: true
 ```
 
-原始输出见 `docs/test-results.txt`。
+原始输出见 `docs/test-results.txt`，逐层复现指南见 `docs/reproduce.md`（离线门禁 / 离线验证模型路径 /
+真实模型）。其中 `tests/test_model_path.py` 在 `127.0.0.1` 起一个真实的 OpenAI 兼容端点，把
+「提示词 → HTTP 调用 → JSON 回答 → 严格 Schema → 重试/降级 → guardrail」整条模型链路在**无密钥、无外网**
+下跑通；`docs/system-prompt.txt` 是模型实际收到的系统消息（提示词 + 24 标签 + 8 分类关键词 + Schema）。
 
 ## 已知边界
 
 - 参考引擎（`app/engine.py`）是关键词规则，不是生产分类器；100 % 证明管道、Schema 与 guardrail
   按契约工作，不等于真实模型在客户文本上的表现。生产走 `OpenAICompatibleModel`，同一评测脚本
-  可原样跑真实模型。
+  可原样跑真实模型（`--adapter openai`，结果写入 `docs/eval-report-model.md`）。本次交付没有调用
+  任何真实 LLM（不含厂商密钥），模型路径由本地桩端点端到端验证，见 `docs/reproduce.md`。
 - 评测集为 60 条自建虚构样本，规模有限；它是回归门槛与指标定义示范，不是现场效果承诺。
 - 本单不落库；生产由发布表（统一字段）保存草稿，提交后进入员工审核队列。
 - `confidence` 在参考引擎中是关键词命中启发式，不是校准概率。

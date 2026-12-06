@@ -1,19 +1,22 @@
-Verification run — 2026-12-06 (Asia/Seoul), Python 3.12.16, no network, no database server.
-Clean venv: python3 -m venv .venv && python3 -m pip install -r requirements-dev.txt
-Installed: pydantic 2.14.4 · PyYAML 6.0.2 · httpx 0.28.1 · jsonschema 4.26.0 · pytest 9.2.0 · ruff 0.17.6 · mypy 2.4.1
+Verification run — 2026-12-06 (Asia/Seoul), re-run after the reproducibility additions.
+Python 3.12.16, no network at test time, no database server.
+Installed: pydantic 2.14.4 · PyYAML 6.0.3 · httpx 0.28.1 · jsonschema 4.26.0 · pytest 9.2.0 · ruff 0.17.6 · mypy 2.4.1
+(The first run used a clean venv with PyYAML 6.0.2; this run re-uses the same pinned requirements.)
 
 $ python3 -m ruff check .
 All checks passed!
 $ python3 -m mypy .
-Success: no issues found in 22 source files
+Success: no issues found in 24 source files
 $ python3 -m pytest
-........................................................................ [ 60%]
-................................................                         [100%]
-120 passed in 2.10s
-
+........................................................................ [ 57%]
+.....................................................                    [100%]
+125 passed in 5.25s
 $ python3 scripts/export_schema.py --check
 docs/schema.json matches the dictionary
-
+$ python3 scripts/prompt_contract.py --check
+prompt contract ok: 8 categories, 24 tags, 10 required fields, version prefill-2026.12-a
+$ python3 scripts/prompt_contract.py --dump docs/system-prompt.txt
+wrote docs/system-prompt.txt
 $ python3 eval/run_eval.py
 {
  "rows": 60,
@@ -59,6 +62,7 @@ $ python3 eval/run_eval.py
   "amounts_preserved_verbatim": true
  },
  "engine": "deterministic-reference",
+ "adapter": "reference",
  "prompt_version": "prefill-2026.12-a",
  "all_passed": true
 }

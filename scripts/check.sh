@@ -7,4 +7,5 @@ python3 -m ruff check .
 python3 -m mypy .
 python3 -m pytest
 python3 scripts/export_schema.py --check
+python3 scripts/prompt_contract.py --check
 python3 eval/run_eval.py

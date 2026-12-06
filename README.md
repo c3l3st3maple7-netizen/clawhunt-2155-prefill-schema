@@ -47,14 +47,16 @@ app/schema.py            the strict JSON Schema, generated from the dictionary
 app/taxonomy.py          YAML loading, keyword scoring, contact and amount detectors
 app/engine.py            deterministic reference engine (offline stand-in for the model)
 app/adapters.py          ScriptedModel and an OpenAI-compatible HTTP client (env-only credentials)
+        `build_system_prompt()` renders the exact system message the model receives
 app/pipeline.py          request → model → schema → retry once → guardrails → draft / degrade
 app/validate.py          tag provenance, contact leakage, invented amounts, repair
 eval/eval_set.jsonl      60 fictional rows: 25 supply, 25 demand, 10 invalid
-eval/run_eval.py         evaluation harness + Markdown/JSON report
-docs/                    schema, evaluation report, acceptance checklist, test results
-scripts/check.sh          one command: ruff + mypy + pytest + schema freshness + evaluation
+eval/run_eval.py         evaluation harness + Markdown/JSON report (`--adapter openai` for a model run)
+docs/                    schema, evaluation report, acceptance checklist, test results, reproduce guide
+scripts/check.sh          one command: ruff + mypy + pytest + schema freshness + prompt contract + evaluation
 scripts/export_schema.py  regenerate (or --check) docs/schema.json
-tests/                   unit, pipeline, adapter, schema, evaluation and delivery-contract suites
+scripts/prompt_contract.py  prompt ↔ dictionary ↔ schema drift check; --dump writes docs/system-prompt.txt
+tests/                   unit, pipeline, adapter, model-path, schema, evaluation and delivery-contract suites
 ```
 
 ## Run
@@ -64,8 +66,9 @@ python3 -m pip install -r requirements-dev.txt    # runtime + pytest / ruff / my
 bash scripts/check.sh                             # everything below in one go
 python3 -m ruff check .                           # 0 findings
 python3 -m mypy .                                 # Success: no issues found
-python3 -m pytest -q                              # 120 passed
+python3 -m pytest -q                              # 125 passed
 python3 scripts/export_schema.py --check          # docs/schema.json matches the dictionary
+python3 scripts/prompt_contract.py --check        # prompt, dictionary and schema agree
 python3 eval/run_eval.py                          # writes docs/eval-report.md and .json
 ```
 
@@ -74,7 +77,22 @@ engine needs no key and no network, so the whole repository runs offline. To use
 real model, set `PREFILL_MODEL_BASE_URL`, `PREFILL_MODEL_API_KEY` and `PREFILL_MODEL_NAME` and
 pass `OpenAICompatibleModel.from_environment()` to `prefill()`; with any of the three missing the
 adapter refuses to build (`PF_MODEL_NOT_CONFIGURED`) rather than calling a default endpoint. The
-system prompt includes the generated JSON Schema, the tag dictionary and the category keywords.
+system prompt includes the generated JSON Schema, the tag dictionary and the category keywords
+(`docs/system-prompt.txt` is that exact string).
+
+## Reproducibility
+
+`docs/reproduce.md` holds the full walkthrough; the three levels are:
+
+1. **Offline gate (default, what CI runs):** `bash scripts/check.sh` — no network, no key, no database.
+2. **Offline check of the model path itself:** `pytest tests/test_model_path.py` starts a real HTTP
+   endpoint on `127.0.0.1` that speaks OpenAI's `POST /v1/chat/completions`, and drives the whole
+   pipeline through `OpenAICompatibleModel` — prompt-carrying request → JSON answer → strict schema
+   → retry → guardrails → draft (and degradation when the endpoint never complies). No vendor key is
+   needed, so the prompt file and the adapter are exercised in the same offline run the reviewer uses.
+3. **A real model run:** `PREFILL_MODEL_* python3 eval/run_eval.py --adapter openai` writes
+   `docs/eval-report-model.md` with the same 60 rows and the same metrics, so model numbers are kept
+   apart from the reference numbers instead of being mixed in.
 
 ## How a call flows
 
@@ -118,7 +136,7 @@ per-row table with expected → actual type, category, tags, lengths and schema 
 Read those numbers for what they are: the reference engine is rule-based and the evaluation set
 was written alongside the dictionary, so 100 % shows the pipeline, schema and guardrails behave,
 not that a production model will score the same on customer text. The same harness runs unchanged
-against the HTTP adapter, and that run is what should be quoted for a model.
+against the HTTP adapter (`--adapter openai`), and that run is what should be quoted for a model.
 
 ## Acceptance criteria → evidence
 
@@ -176,7 +194,7 @@ were found and fixed, each with a regression test:
 Also fixed: README's stale test count, a Korean internal note in the delivered README, the missing
 `scripts/` entry point, and weak tag keywords that left five annotated rows with no tag at all.
 
-Final gate: **ruff 0 · mypy 0 · pytest 120 passed · evaluation all_passed: true**.
+Final gate: **ruff 0 · mypy 0 (24 files) · pytest 125 passed · prompt contract ok · evaluation all_passed: true**.
 
 ## Integration points and limits
 

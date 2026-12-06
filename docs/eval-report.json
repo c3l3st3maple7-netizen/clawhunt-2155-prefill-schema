@@ -43,6 +43,7 @@
       "amounts_preserved_verbatim": true
     },
     "engine": "deterministic-reference",
+    "adapter": "reference",
     "prompt_version": "prefill-2026.12-a",
     "all_passed": true
   },
