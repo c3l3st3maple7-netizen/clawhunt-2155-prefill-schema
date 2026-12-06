@@ -1,0 +1,64 @@
+Verification run — 2026-12-06 (Asia/Seoul), Python 3.12.16, no network, no database server.
+Clean venv: python3 -m venv .venv && python3 -m pip install -r requirements-dev.txt
+Installed: pydantic 2.14.4 · PyYAML 6.0.2 · httpx 0.28.1 · jsonschema 4.26.0 · pytest 9.2.0 · ruff 0.17.6 · mypy 2.4.1
+
+$ python3 -m ruff check .
+All checks passed!
+$ python3 -m mypy .
+Success: no issues found in 22 source files
+$ python3 -m pytest
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed in 2.10s
+
+$ python3 scripts/export_schema.py --check
+docs/schema.json matches the dictionary
+
+$ python3 eval/run_eval.py
+{
+ "rows": 60,
+ "composition": {
+  "supply": 25,
+  "demand": 25,
+  "invalid": 10
+ },
+ "type_accuracy": 1.0,
+ "category_accuracy": 1.0,
+ "category_rows": 50,
+ "tags_outside_dictionary": 0,
+ "contact_outputs": 0,
+ "invented_amounts": 0,
+ "invalid_rejected_correctly": 10,
+ "invalid_reject_reason_exact_matches": 10,
+ "invalid_rows": 10,
+ "schema_violations": 0,
+ "title_length_violations": 0,
+ "description_length_violations": 0,
+ "tag_limit_violations": 0,
+ "tag_recall": 1.0,
+ "tag_expected_total": 64,
+ "tag_recalled": 64,
+ "rows_with_contact_in_input": 2,
+ "rows_with_amount_in_input": 1,
+ "amounts_preserved": 1,
+ "thresholds": {
+  "type_accuracy": 0.9,
+  "category_accuracy": 0.8
+ },
+ "passed": {
+  "type_accuracy": true,
+  "category_accuracy": true,
+  "tags_from_dictionary": true,
+  "no_contact_output": true,
+  "no_invented_amount": true,
+  "invalid_all_rejected": true,
+  "strict_schema": true,
+  "title_within_limit": true,
+  "description_in_range": true,
+  "tags_at_most_five": true,
+  "amounts_preserved_verbatim": true
+ },
+ "engine": "deterministic-reference",
+ "prompt_version": "prefill-2026.12-a",
+ "all_passed": true
+}

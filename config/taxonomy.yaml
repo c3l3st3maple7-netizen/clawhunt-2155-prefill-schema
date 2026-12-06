@@ -1,0 +1,67 @@
+# The fixed dictionary the prefill engine may choose from.
+# `categories` and `tags` are shipped to the model inside the prompt and enforced on the
+# way out: a tag that is not listed here is dropped and reported as a missing field.
+version: "2026.11"
+
+categories:
+  - key: supply_chain
+    label: 供应链与渠道
+    keywords: [供应链, 采购, 物流, 仓储, 配送, 渠道, 分销, 门店, 收银, 供应商, 集采, 加工, 制造]
+  - key: digital
+    label: 数字化与系统
+    keywords: [系统, 软件, SaaS, 小程序, 平台, 数字化, 数据, 人工智能, AI, 自动化, 开发, 接口, 云]
+  - key: marketing
+    label: 品牌与营销
+    keywords: [营销, 推广, 品牌, 直播, 获客, 内容, 新媒体, 广告位, 活动策划, 传播]
+  - key: space
+    label: 空间与场地
+    keywords: [场地, 空间, 会议室, 展厅, 办公, 园区, 租赁, 多功能厅, 工位]
+  - key: policy
+    label: 政策与合规
+    keywords: [政策, 申报, 补贴, 资质, 备案, 合规, 政府, 专项资金, 认证]
+  - key: talent
+    label: 人才与培训
+    keywords: [招聘, 人才, 培训, 课程, 讲师, 实习, 团队建设, 岗位, 内训]
+  - key: finance
+    label: 投融资与财税
+    keywords: [融资, 投资, 财税, 贷款, 基金, 审计, 财务, 估值, 股权]
+  - key: other
+    label: 其他
+    keywords: []
+
+tags:
+  餐饮连锁: [餐饮, 连锁门店, 快餐, 咖啡, 茶饮]
+  零售: [零售, 便利店, 商超, 百货]
+  制造业: [制造, 工厂, 产线, 加工, 装备]
+  物流仓储: [物流, 仓储, 配送, 冷链]
+  电商: [电商, 网店, 直播带货, 平台店铺]
+  教育培训: [培训, 课程, 教培, 讲师, 学员, 内训, 高校, 实习]
+  医疗健康: [医疗, 健康, 诊所, 康养, 医疗器械]
+  金融服务: [金融, 支付, 保险, 信贷, 融资, 基金, 股权, 贷款, 产业基金]
+  企业服务: [企业服务, 咨询, 代运营, 外包]
+  软件与SaaS: [SaaS, 软件, 系统, 平台, 接口, 数据看板, 小程序, 数据采集]
+  人工智能: [人工智能, AI, 大模型, 算法]
+  文化传媒: [传媒, 内容, 影视, 出版, 新媒体]
+  空间运营: [空间, 场地, 园区, 办公, 会议室, 多功能厅, 工位]
+  供应链: [供应链, 采购, 集采, 供应商]
+  人力资源: [招聘, 人力资源, 猎头, 用工, 人才, 实习, 岗位, 内训]
+  财税: [财税, 记账, 审计, 税务]
+  政策咨询: [政策, 申报, 补贴, 资质]
+  品牌营销: [品牌, 营销, 推广, 传播]
+  会展活动: [展会, 活动, 沙龙, 路演]
+  新能源: [新能源, 光伏, 储能, 充电]
+  农业: [农业, 种植, 农产品, 农机]
+  跨境贸易: [跨境, 外贸, 出口, 进口]
+  房产建筑: [房产, 建筑, 工程, 装修]
+  汽车服务: [汽车, 维修, 车服, 出行]
+
+# Signals used to decide supply vs demand. Order does not matter; the engine counts hits.
+type_signals:
+  supply: [我们提供, 我方提供, 可以提供, 提供, 供应, 已有, 拥有, 服务过, 已服务, 可对接, 输出, 我方有, 我们做]
+  demand: [想找, 寻找, 寻求, 需要, 求购, 采购, 招聘, 求推荐, 有没有, 希望对接, 想对接, 合作方, 想合作, 招募]
+
+# Input that the prefill must refuse rather than dress up as a resource.
+refusal_signals:
+  advertisement: [刷单, 返利, 代开票, 包过, 加微信领, 免费领取, 私信我, 低价出, 秒到账]
+  policy_violation: [代考, 假证, 洗钱, 赌, 枪支, 发票代开]
+  chitchat: [你好, 在吗, 谢谢, 测试一下, 今天天气, 随便看看]

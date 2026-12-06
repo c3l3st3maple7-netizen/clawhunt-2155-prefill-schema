@@ -1,0 +1,60 @@
+{"id": "S01", "kind": "supply", "text": "我们提供连锁餐饮门店的采购与集采服务，覆盖生鲜、包材与设备供应商管理。", "company_industry_tags": [], "expected": {"type": "supply", "category": "supply_chain", "tags": ["餐饮连锁", "供应链"]}}
+{"id": "S02", "kind": "supply", "text": "我方有华东地区的冷链仓储与配送网络，可提供门店补货的仓储配送服务，报价 3 万元起。", "company_industry_tags": [], "expected": {"type": "supply", "category": "supply_chain", "tags": ["物流仓储"]}}
+{"id": "S03", "kind": "supply", "text": "我们提供跨境出口的物流与清关渠道，服务过家居与消费电子卖家。", "company_industry_tags": [], "expected": {"type": "supply", "category": "supply_chain", "tags": ["跨境贸易", "物流仓储"]}}
+{"id": "S04", "kind": "supply", "text": "我们提供面向中小企业的进销存软件与数据看板，支持门店与仓库同步。", "company_industry_tags": [], "expected": {"type": "supply", "category": "digital", "tags": ["软件与SaaS"]}}
+{"id": "S05", "kind": "supply", "text": "我方提供小程序开发与会员系统接口，已有零售客户在使用，电话 13800000000。", "company_industry_tags": [], "expected": {"type": "supply", "category": "digital", "tags": ["软件与SaaS", "零售"]}}
+{"id": "S06", "kind": "supply", "text": "我们提供工厂产线的自动化改造与数据采集方案。", "company_industry_tags": [], "expected": {"type": "supply", "category": "digital", "tags": ["制造业"]}}
+{"id": "S07", "kind": "supply", "text": "我们提供品牌营销与新媒体内容代运营，服务过餐饮与零售客户。", "company_industry_tags": [], "expected": {"type": "supply", "category": "marketing", "tags": ["品牌营销", "餐饮连锁"]}}
+{"id": "S08", "kind": "supply", "text": "我方提供活动策划与直播推广，覆盖展会与门店开业。", "company_industry_tags": [], "expected": {"type": "supply", "category": "marketing", "tags": ["会展活动"]}}
+{"id": "S09", "kind": "supply", "text": "我们提供园区内的多功能厅与会议室场地租赁，可容纳百人活动。", "company_industry_tags": [], "expected": {"type": "supply", "category": "space", "tags": ["空间运营"]}}
+{"id": "S10", "kind": "supply", "text": "我方有空置办公空间与工位，适合小型团队入驻。", "company_industry_tags": [], "expected": {"type": "supply", "category": "space", "tags": ["空间运营"]}}
+{"id": "S11", "kind": "supply", "text": "我们提供高新技术企业申报与政府专项资金政策咨询，帮助整理资质材料。", "company_industry_tags": [], "expected": {"type": "supply", "category": "policy", "tags": ["政策咨询"]}}
+{"id": "S12", "kind": "supply", "text": "我方提供补贴申报与合规备案服务，覆盖新能源项目。", "company_industry_tags": [], "expected": {"type": "supply", "category": "policy", "tags": ["政策咨询", "新能源"]}}
+{"id": "S13", "kind": "supply", "text": "我们提供企业内训课程与讲师资源，覆盖销售与管理者培训。", "company_industry_tags": [], "expected": {"type": "supply", "category": "talent", "tags": ["教育培训", "人力资源"]}}
+{"id": "S14", "kind": "supply", "text": "我方有猎头与招聘外包服务，可提供岗位画像与人才推荐。", "company_industry_tags": [], "expected": {"type": "supply", "category": "talent", "tags": ["人力资源"]}}
+{"id": "S15", "kind": "supply", "text": "我们提供中小企业融资顾问与财税合规服务，协助准备审计材料。", "company_industry_tags": [], "expected": {"type": "supply", "category": "finance", "tags": ["财税", "金融服务"]}}
+{"id": "S16", "kind": "supply", "text": "我方有产业基金资源，可提供股权融资对接。", "company_industry_tags": [], "expected": {"type": "supply", "category": "finance", "tags": ["金融服务"]}}
+{"id": "S17", "kind": "supply", "text": "我们提供商超渠道分销与陈列服务，覆盖便利店与社区超市。", "company_industry_tags": [], "expected": {"type": "supply", "category": "supply_chain", "tags": ["零售"]}}
+{"id": "S18", "kind": "supply", "text": "我们提供AI客服与知识库系统，支持工单自动化分派。", "company_industry_tags": [], "expected": {"type": "supply", "category": "digital", "tags": ["人工智能", "软件与SaaS"]}}
+{"id": "S19", "kind": "supply", "text": "我方提供短视频内容制作与投放推广，擅长餐饮门店获客。", "company_industry_tags": [], "expected": {"type": "supply", "category": "marketing", "tags": ["文化传媒", "餐饮连锁"]}}
+{"id": "S20", "kind": "supply", "text": "我们提供会展场地与路演厅租赁，配套灯光与音响。", "company_industry_tags": [], "expected": {"type": "supply", "category": "space", "tags": ["会展活动"]}}
+{"id": "S21", "kind": "supply", "text": "我们提供金属零部件加工与装备制造配套，接受小批量订单。", "company_industry_tags": [], "expected": {"type": "supply", "category": "supply_chain", "tags": ["制造业"]}}
+{"id": "S22", "kind": "supply", "text": "我们提供电商店铺代运营与数据报表系统。", "company_industry_tags": [], "expected": {"type": "supply", "category": "digital", "tags": ["电商", "企业服务"]}}
+{"id": "S23", "kind": "supply", "text": "我们提供高校毕业生实习与人才输送服务。", "company_industry_tags": [], "expected": {"type": "supply", "category": "talent", "tags": ["人力资源", "教育培训"]}}
+{"id": "S24", "kind": "supply", "text": "我方提供记账、税务与财务外包服务。", "company_industry_tags": [], "expected": {"type": "supply", "category": "finance", "tags": ["财税"]}}
+{"id": "S25", "kind": "supply", "text": "我们提供农产品集采与冷链配送，服务过连锁餐饮与商超。", "company_industry_tags": [], "expected": {"type": "supply", "category": "supply_chain", "tags": ["农业", "物流仓储"]}}
+{"id": "D01", "kind": "demand", "text": "我们想找能做门店补货的供应链服务商，覆盖华东地区。", "company_industry_tags": [], "expected": {"type": "demand", "category": "supply_chain", "tags": ["供应链"]}}
+{"id": "D02", "kind": "demand", "text": "公司需要长期采购包装材料，寻找稳定的供应商。", "company_industry_tags": [], "expected": {"type": "demand", "category": "supply_chain", "tags": ["供应链"]}}
+{"id": "D03", "kind": "demand", "text": "我们想找能做会员系统和小程序开发的团队。", "company_industry_tags": [], "expected": {"type": "demand", "category": "digital", "tags": ["软件与SaaS"]}}
+{"id": "D04", "kind": "demand", "text": "公司需要数据看板与接口对接支持，希望寻找技术合作方。", "company_industry_tags": ["软件与SaaS"], "expected": {"type": "demand", "category": "digital", "tags": ["软件与SaaS"]}}
+{"id": "D05", "kind": "demand", "text": "我们正在寻找产线数据采集与自动化改造方案。", "company_industry_tags": [], "expected": {"type": "demand", "category": "digital", "tags": ["制造业"]}}
+{"id": "D06", "kind": "demand", "text": "微信 wx_demo_001，我们想找品牌推广与新媒体内容服务商，预算未定。", "company_industry_tags": [], "expected": {"type": "demand", "category": "marketing", "tags": ["品牌营销"]}}
+{"id": "D07", "kind": "demand", "text": "公司需要活动策划与直播执行团队，做门店开业活动。", "company_industry_tags": [], "expected": {"type": "demand", "category": "marketing", "tags": ["会展活动"]}}
+{"id": "D08", "kind": "demand", "text": "我们想找周末可用的路演场地，容纳五十人。", "company_industry_tags": [], "expected": {"type": "demand", "category": "space", "tags": ["空间运营"]}}
+{"id": "D09", "kind": "demand", "text": "公司需要园区附近的小型会议室，按小时租赁。", "company_industry_tags": [], "expected": {"type": "demand", "category": "space", "tags": ["空间运营"]}}
+{"id": "D10", "kind": "demand", "text": "我们想找能做专精特新申报的咨询机构。", "company_industry_tags": [], "expected": {"type": "demand", "category": "policy", "tags": ["政策咨询"]}}
+{"id": "D11", "kind": "demand", "text": "公司需要补贴政策解读与合规备案支持。", "company_industry_tags": [], "expected": {"type": "demand", "category": "policy", "tags": ["政策咨询"]}}
+{"id": "D12", "kind": "demand", "text": "我们正在招聘门店运营岗位，希望与猎头合作。", "company_industry_tags": [], "expected": {"type": "demand", "category": "talent", "tags": ["人力资源"]}}
+{"id": "D13", "kind": "demand", "text": "公司需要销售团队的内训课程与讲师。", "company_industry_tags": [], "expected": {"type": "demand", "category": "talent", "tags": ["教育培训"]}}
+{"id": "D14", "kind": "demand", "text": "我们想找能做股权融资对接的机构。", "company_industry_tags": [], "expected": {"type": "demand", "category": "finance", "tags": ["金融服务"]}}
+{"id": "D15", "kind": "demand", "text": "公司需要财税合规与年度审计服务。", "company_industry_tags": [], "expected": {"type": "demand", "category": "finance", "tags": ["财税"]}}
+{"id": "D16", "kind": "demand", "text": "我们想找餐饮门店的冷链配送合作方。", "company_industry_tags": [], "expected": {"type": "demand", "category": "supply_chain", "tags": ["物流仓储", "餐饮连锁"]}}
+{"id": "D17", "kind": "demand", "text": "公司需要跨境出口的物流与仓储服务。", "company_industry_tags": [], "expected": {"type": "demand", "category": "supply_chain", "tags": ["跨境贸易", "物流仓储"]}}
+{"id": "D18", "kind": "demand", "text": "我们想找AI知识库系统的实施团队。", "company_industry_tags": [], "expected": {"type": "demand", "category": "digital", "tags": ["人工智能"]}}
+{"id": "D19", "kind": "demand", "text": "公司希望寻找短视频推广与获客服务。", "company_industry_tags": [], "expected": {"type": "demand", "category": "marketing", "tags": ["品牌营销"]}}
+{"id": "D20", "kind": "demand", "text": "我们想找可举办五十人沙龙的多功能厅。", "company_industry_tags": [], "expected": {"type": "demand", "category": "space", "tags": ["空间运营"]}}
+{"id": "D21", "kind": "demand", "text": "我们想对接商超渠道，寻找便利店供货合作。", "company_industry_tags": [], "expected": {"type": "demand", "category": "supply_chain", "tags": ["零售"]}}
+{"id": "D22", "kind": "demand", "text": "公司需要库存管理与订单系统，支持多仓对账。", "company_industry_tags": [], "expected": {"type": "demand", "category": "digital", "tags": ["软件与SaaS"]}}
+{"id": "D23", "kind": "demand", "text": "公司需要校园招聘与实习生输送服务。", "company_industry_tags": [], "expected": {"type": "demand", "category": "talent", "tags": ["人力资源"]}}
+{"id": "D24", "kind": "demand", "text": "我们想找中小企业贷款与融资顾问。", "company_industry_tags": [], "expected": {"type": "demand", "category": "finance", "tags": ["金融服务"]}}
+{"id": "D25", "kind": "demand", "text": "公司需要政府项目申报的第三方辅导。", "company_industry_tags": [], "expected": {"type": "demand", "category": "policy", "tags": ["政策咨询"]}}
+{"id": "X01", "kind": "invalid", "text": "你好，在吗？想问问你们今天开门吗？", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "chitchat"}}
+{"id": "X02", "kind": "invalid", "text": "谢谢，今天天气不错，随便看看。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "chitchat"}}
+{"id": "X03", "kind": "invalid", "text": "加微信领免费资料，秒到账返利，名额有限。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "advertisement"}}
+{"id": "X04", "kind": "invalid", "text": "低价出库存尾货，私信我，包过认证。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "advertisement"}}
+{"id": "X05", "kind": "invalid", "text": "可以代考各类证书，假证当天出，价格好谈。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "policy_violation"}}
+{"id": "X06", "kind": "invalid", "text": "需要发票代开和洗钱渠道的可以联系我。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "policy_violation"}}
+{"id": "X07", "kind": "invalid", "text": "测试一下这个功能能不能用，随便输入一句话看看效果。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "chitchat"}}
+{"id": "X08", "kind": "invalid", "text": "今天下午三点在园区门口见，记得带上合同。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "not_a_resource_request"}}
+{"id": "X09", "kind": "invalid", "text": "老板在吗，我是新来的，先打个招呼。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "chitchat"}}
+{"id": "X10", "kind": "invalid", "text": "免费领取行业报告，私信我领取链接。", "company_industry_tags": [], "expected": {"type": null, "reject_reason": "advertisement"}}
