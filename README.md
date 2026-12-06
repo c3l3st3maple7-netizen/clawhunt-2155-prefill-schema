@@ -66,7 +66,7 @@ python3 -m pip install -r requirements-dev.txt    # runtime + pytest / ruff / my
 bash scripts/check.sh                             # everything below in one go
 python3 -m ruff check .                           # 0 findings
 python3 -m mypy .                                 # Success: no issues found
-python3 -m pytest -q                              # 125 passed
+python3 -m pytest -q                              # 131 passed
 python3 scripts/export_schema.py --check          # docs/schema.json matches the dictionary
 python3 scripts/prompt_contract.py --check        # prompt, dictionary and schema agree
 python3 eval/run_eval.py                          # writes docs/eval-report.md and .json
@@ -79,6 +79,27 @@ pass `OpenAICompatibleModel.from_environment()` to `prefill()`; with any of the 
 adapter refuses to build (`PF_MODEL_NOT_CONFIGURED`) rather than calling a default endpoint. The
 system prompt includes the generated JSON Schema, the tag dictionary and the category keywords
 (`docs/system-prompt.txt` is that exact string).
+
+## Data handling and safety
+
+* **All sample data is fictional.** No customer name, no real company, no real person, no real
+  contact detail and no URL appears in the evaluation set; the only phone-like and WeChat-like
+  strings are the placeholders `13800000000` / `wx_demo_001`, used to prove the output side removes
+  them. `tests/test_privacy.py` fails the build if a real-looking number, e-mail or URL appears.
+* **The default path sends nothing anywhere.** `scripts/check.sh`, the evaluation and every test
+  except `tests/test_model_path.py` run with no network access at all. `tests/test_privacy.py`
+  asserts that no module outside `app/adapters.py` imports a network client, and that the adapter
+  hard-codes no default endpoint (`PREFILL_MODEL_BASE_URL` is required, and the adapter refuses to
+  build without it — `PF_MODEL_NOT_CONFIGURED`). There is no telemetry, analytics or vendor SDK in
+  the dependency set or the imports.
+* **When a model is configured, the operator chooses where the text goes.** In the client's
+  deployment the endpoint is their own OpenAI-compatible service inside their cloud account; the
+  member's sentence is sent there and nowhere else, and the key is read from the environment only.
+* **This repository is public because it is the delivery channel the task asks for** (“GitHub
+  repository or PR link, invite the reviewer for a private one”). It carries code, the prompt and
+  fictional samples — no client data and no secret; `tests/test_privacy.py` scans the tree for
+  credential-shaped strings. Nothing in the runtime reads this repository over the network, so the
+  same code runs unchanged from a private fork behind the client's firewall.
 
 ## Reproducibility
 
@@ -194,7 +215,7 @@ were found and fixed, each with a regression test:
 Also fixed: README's stale test count, a Korean internal note in the delivered README, the missing
 `scripts/` entry point, and weak tag keywords that left five annotated rows with no tag at all.
 
-Final gate: **ruff 0 · mypy 0 (24 files) · pytest 125 passed · prompt contract ok · evaluation all_passed: true**.
+Final gate: **ruff 0 · mypy 0 (25 files) · pytest 131 passed · prompt contract ok · evaluation all_passed: true**.
 
 ## Integration points and limits
 

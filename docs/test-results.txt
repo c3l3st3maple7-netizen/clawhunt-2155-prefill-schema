@@ -1,16 +1,15 @@
-Verification run — 2026-12-06 (Asia/Seoul), re-run after the reproducibility additions.
+Verification run — 2026-12-06 (Asia/Seoul), re-run after the reproducibility and data-safety additions.
 Python 3.12.16, no network at test time, no database server.
 Installed: pydantic 2.14.4 · PyYAML 6.0.3 · httpx 0.28.1 · jsonschema 4.26.0 · pytest 9.2.0 · ruff 0.17.6 · mypy 2.4.1
-(The first run used a clean venv with PyYAML 6.0.2; this run re-uses the same pinned requirements.)
 
 $ python3 -m ruff check .
 All checks passed!
 $ python3 -m mypy .
-Success: no issues found in 24 source files
+Success: no issues found in 25 source files
 $ python3 -m pytest
-........................................................................ [ 57%]
-.....................................................                    [100%]
-125 passed in 5.25s
+........................................................................ [ 54%]
+...........................................................              [100%]
+131 passed in 5.53s
 $ python3 scripts/export_schema.py --check
 docs/schema.json matches the dictionary
 $ python3 scripts/prompt_contract.py --check

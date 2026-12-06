@@ -79,8 +79,8 @@ title/description 长度、期望标签 → 实际标签与 confidence；机器�
 python3 -m pip install -r requirements-dev.txt
 bash scripts/check.sh
 # ruff: All checks passed
-# mypy: Success: no issues found in 24 source files
-# pytest: 125 passed
+# mypy: Success: no issues found in 25 source files
+# pytest: 131 passed
 # docs/schema.json matches the dictionary
 # prompt contract ok: 8 categories, 24 tags, 10 required fields
 # eval: all_passed: true
@@ -98,5 +98,8 @@ bash scripts/check.sh
   可原样跑真实模型（`--adapter openai`，结果写入 `docs/eval-report-model.md`）。本次交付没有调用
   任何真实 LLM（不含厂商密钥），模型路径由本地桩端点端到端验证，见 `docs/reproduce.md`。
 - 评测集为 60 条自建虚构样本，规模有限；它是回归门槛与指标定义示范，不是现场效果承诺。
+- 数据与安全：样例全为虚构，默认路径不联网（仅 `tests/test_model_path.py` 用 `127.0.0.1` 本地端点），
+  `app/adapters.py` 之外导入网络客户端、仓库出现凭据形状字符串、评测集出现真实号码/邮箱/URL 都会让
+  `tests/test_privacy.py` 构建失败。
 - 本单不落库；生产由发布表（统一字段）保存草稿，提交后进入员工审核队列。
 - `confidence` 在参考引擎中是关键词命中启发式，不是校准概率。
